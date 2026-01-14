@@ -5,3 +5,45 @@
 @import url('/lib/css/page/layout.css');
 @import url('/lib/css/page/panel.css');
 @import url('/lib/css/page/quotes.css');
+
+/* Ẩn Control Panel hoàn toàn */
+#unifiedPanel {
+  display: none !important;
+}
+
+/* Style trang The End (trang 13) như mặt sau cuốn sách (back cover) */
+#flipbookContainer .df-page:last-child,
+#flipbookContainer .df-page[data-page-number="13"] {
+  position: relative;
+  /* Đảm bảo trang cuối hiển thị như mặt sau, không bị ngược */
+  transform: scaleX(1);
+  transform-origin: center;
+}
+
+/* Tạo hiệu ứng đặc biệt cho trang cuối như back cover */
+#flipbookContainer .df-page:last-child::after,
+#flipbookContainer .df-page[data-page-number="13"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Đảm bảo trang cuối có style như bìa sau với border phù hợp */
+#flipbookContainer .df-page:last-child,
+#flipbookContainer .df-page[data-page-number="13"] {
+  border-right: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset -2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Đảm bảo nội dung trang cuối hiển thị đúng hướng */
+#flipbookContainer .df-page:last-child .df-content,
+#flipbookContainer .df-page[data-page-number="13"] .df-content {
+  transform: scaleX(1);
+  direction: ltr;
+}
